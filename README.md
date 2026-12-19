@@ -9,7 +9,7 @@ Verification copy of RLT-KF-001, the Lean formalization of thesis Chapter 3 (The
 | `REPORT.md` | Dan's upstream report at `fe9c1f0`, unchanged (see `REPORT.SOURCE.md`) |
 | `reproduction/` | Commands run, full build log, step 11–15 outputs, `SHA256SUMS` |
 | `reproduction-laptop/` | Third-machine reproduction (Debian laptop, 18 Dec 2026): the full procedure run from the official Mathlib cache, including step 09, with step outputs and logs |
-| `LICENSE`, `LICENSE-docs` | The upstream repository's licenses (MIT for code, CC BY 4.0 for documents) |
+| `LICENSE`, `LICENSE-docs` | This repository's licences (MIT for code, CC BY 4.0 for documents), naming both authors |
 
 Result in one line: Lean 4.37.0 accepts the proofs, `AUDIT PASS: 90 constants, 39 theorems, permitted axioms only`, all five script controls fail for their stated reasons, and steps 12–14 match the VPS hashes byte for byte.
 
