@@ -1,0 +1,46 @@
++ '[' '!' -x /home/john/.elan/bin/elan ']'
++ curl -sSfL https://github.com/leanprover/elan/releases/download/v3.1.1/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
++ mkdir -p /tmp/elan-x
++ tar -xzf /tmp/elan.tar.gz -C /tmp/elan-x
++ /tmp/elan-x/elan-init -y --default-toolchain none
+info: skipping toolchain installation
+
++ export PATH=/home/john/.elan/bin:/home/john/.elan/bin:/usr/local/bin:/usr/bin:/bin:/usr/games
++ PATH=/home/john/.elan/bin:/home/john/.elan/bin:/usr/local/bin:/usr/bin:/bin:/usr/games
++ elan --version
+elan 3.1.1 (71ddc6633 2024-02-22)
++ cd /home/john
++ '[' '!' -d /home/john/rlt-kf-001-verification ']'
++ gh repo clone RedWing-Duck/RLT-KF-001-verification /home/john/rlt-kf-001-verification
+Cloning into '/home/john/rlt-kf-001-verification'...
++ cd /home/john/rlt-kf-001-verification
++ mkdir -p evidence/vps-acceptance
++ gh api 'repos/thinkthoughts/Bounded-Failure-Window/contents/rlt-kf-001/evidence/vps-acceptance/core-summary.json?ref=fe9c1f04d77353424c83ce28f28cf061ddfd6a3f' --jq .content
++ base64 -d
++ python3 -c 'import json; d=json.load(open("evidence/vps-acceptance/core-summary.json")); print("steps in reference:", len(d["steps"]))'
+steps in reference: 20
++ cd /home/john/rlt-kf-001-verification/lean
++ elan toolchain install leanprover/lean4:v4.37.0
+info: Version 4.5.0 of elan is available! Use `elan self update` to update.
+info: downloading component 'lean'
+info: installing component 'lean'
+
+  leanprover/lean4:v4.37.0 installed - Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+
++ lean --version
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
++ lake exe cache get
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'a8bf4891aaf66ddc65658bd750547a9bf92d24e9' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'a8bf4891aaf66ddc65658bd750547a9bf92d24e9'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c'
+info: stderr:
+fatal: unable to access 'https://github.com/leanprover-community/LeanSearchClient/': Connection timed out after 300041 milliseconds
+fatal: could not fetch de13a449731c410e2db2fb2b901ea3954529e4fe from promisor remote
+error: external command 'git' exited with code 128
++ exit 43
