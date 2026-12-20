@@ -1,0 +1,3 @@
+889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9  /home/john/kf-sdk/venv/bin/python
+f02cf38a25681d28b0e1da12e06287cc75da72afb19449fbc4271ff42935ff2f  /home/john/kf-oxi/oxilean-verify
+b08ddaba83786fec6f6d23ea68d66c1b3b2a86b8eff0b92cbf11bd93239e560a  /home/john/kf-nanoda/rlt-oxi-nanoda-perdecl
